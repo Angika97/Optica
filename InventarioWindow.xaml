@@ -1,0 +1,173 @@
+<Window x:Class="Optica.InventarioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Inventario de Productos"
+        Width="1100" Height="720"
+        Background="White"
+        Foreground="#00838F"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Colores -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#00838F"/>
+        <SolidColorBrush x:Key="PrimaryLightBrush" Color="#E6F6F6"/>
+
+        <!-- Botones -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="6,0,6,0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#F1F1F1" />
+            <Setter Property="Foreground" Value="#333" />
+        </Style>
+
+        <!-- Estilo de DataGrid -->
+        <Style TargetType="DataGrid" x:Key="InventoryDataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="RowBackground" Value="White" />
+            <Setter Property="AlternatingRowBackground" Value="#FBFBFB" />
+            <Setter Property="BorderBrush" Value="#E8E8E8" />
+            <Setter Property="GridLinesVisibility" Value="None" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#EEE" />
+            <Setter Property="VerticalGridLinesBrush" Value="#EEE" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#FAFAFA" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="BorderBrush" Value="#EEE" />
+            <Setter Property="Padding" Value="8,6" />
+        </Style>
+
+        <!-- Plantillas -->
+        <DataTemplate x:Key="QuantityCellTemplate">
+            <TextBlock Text="{Binding Quantity}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+        </DataTemplate>
+
+        <DataTemplate x:Key="CurrencyTemplate">
+            <TextBlock Text="{Binding UnitPrice, StringFormat=C}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="Auto"/>
+            <!-- Filtros -->
+            <RowDefinition Height="12"/>
+            <!-- Espaciado -->
+            <RowDefinition Height="*"/>
+            <!-- Tabla -->
+            <RowDefinition Height="Auto"/>
+            <!-- Botones -->
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" LastChildFill="True" Margin="0,4,0,16">
+            <!-- Logo + Titulo -->
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                <Viewbox Width="36" Height="36" Margin="0,0,10,0">
+                    <Canvas Width="24" Height="24">
+                        <Ellipse Canvas.Left="1" Canvas.Top="6" Width="8" Height="8" Stroke="{StaticResource PrimaryBrush}" StrokeThickness="2"/>
+                        <Ellipse Canvas.Left="15" Canvas.Top="6" Width="8" Height="8" Stroke="{StaticResource PrimaryBrush}" StrokeThickness="2"/>
+                        <Path Data="M6,10 L15,10" Stroke="{StaticResource PrimaryBrush}" StrokeThickness="2"/>
+                    </Canvas>
+                </Viewbox>
+                <TextBlock Text="OPTICA FAMILIAR" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" Foreground="{StaticResource PrimaryBrush}" />
+            </StackPanel>
+
+            <TextBlock Text="Inventario de Productos" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{StaticResource PrimaryBrush}" />
+        </DockPanel>
+
+        <!-- Filtros -->
+        <StackPanel Orientation="Horizontal" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,0,8" >
+            <TextBox Width="420" Height="36" VerticalContentAlignment="Center" FontSize="13"
+                     Padding="10,0"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     BorderBrush="#EFEFEF" Background="#FBFBFB"
+                     Tag="Buscar por nombre, codigo o categoria" />
+
+            <ComboBox Width="160" Height="36" Margin="12,0,0,0"
+                      SelectedItem="{Binding SelectedCategory}"
+                      ItemsSource="{Binding Categories}" />
+
+            <ComboBox Width="140" Height="36" Margin="12,0,0,0"
+                      SelectedItem="{Binding SelectedStockFilter}"
+                      ItemsSource="{Binding StockFilters}" />
+
+            <ComboBox Width="180" Height="36" Margin="12,0,0,0"
+                      SelectedItem="{Binding SelectedSupplier}"
+                      ItemsSource="{Binding Suppliers}" />
+        </StackPanel>
+
+        <!-- DataGrid -->
+        <Border Grid.Row="3" CornerRadius="8" BorderBrush="#EEE" BorderThickness="1" Padding="8" Background="White">
+            <DataGrid x:Name="InventoryGrid"
+                      Style="{StaticResource InventoryDataGrid}"
+                      ItemsSource="{Binding Inventory}"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Codigo" Binding="{Binding Code}" Width="90" />
+                    <DataGridTextColumn Header="Producto" Binding="{Binding Name}" Width="*" />
+                    <DataGridTextColumn Header="Categoria" Binding="{Binding Category}" Width="130" />
+                    <DataGridTextColumn Header="Marca" Binding="{Binding Brand}" Width="120" />
+                    <DataGridTemplateColumn Header="Cantidad" Width="110" CellTemplate="{StaticResource QuantityCellTemplate}" />
+                    <DataGridTemplateColumn Header="Precio Unitario" Width="130" CellTemplate="{StaticResource CurrencyTemplate}" />
+                    <DataGridTextColumn Header="Proveedor" Binding="{Binding Supplier}" Width="150" />
+                    <DataGridTextColumn Header="Ultima actualizacion" Binding="{Binding LastUpdated, StringFormat=d}" Width="150" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Botones -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Left" Margin="4,12,0,0">
+            <Button Style="{StaticResource PrimaryButton}" Width="150" Height="40"
+                        Click="BtnAgregarProducto_Click">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="+ " FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+                    <TextBlock Text="Agregar producto" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+
+            <Button Style="{StaticResource SecondaryButton}" Width="150" Height="40"
+                    Command="{Binding EditProductCommand}">
+                <TextBlock Text="Editar producto" VerticalAlignment="Center" />
+            </Button>
+
+            <Button Width="130" Height="40" Background="#FDECEC" Foreground="#C62828" BorderThickness="0" Margin="6,0,0,0"
+                    Command="{Binding DeleteProductCommand}">
+                <TextBlock Text="Eliminar" VerticalAlignment="Center" />
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,107 @@
+<Window x:Class="Optica.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Login - ÓPTICA" Height="400" Width="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#ECEFF1"
+        ResizeMode="NoResize">
+
+    <Grid>
+        <!-- Panel central -->
+        <Border Background="White"
+                CornerRadius="20"
+                Padding="30"
+                Width="320"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+            <!-- Sombra -->
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15"
+                                  ShadowDepth="4"
+                                  Direction="270"
+                                  Opacity="0.35"/>
+            </Border.Effect>
+
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                <!-- Título -->
+                <TextBlock Text="ÓPTICA"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="#00838F"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"/>
+
+                <!-- Usuario -->
+                <Border Background="#F5F5F5" CornerRadius="8" Height="40" Margin="0,0,0,15">
+                    <DockPanel>
+                        <TextBlock Text="👤" FontSize="18" Margin="10,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtUsuario"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Padding="8,0"
+                                 FontSize="14"
+                                 VerticalContentAlignment="Center"
+                                 Width="220"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- Clave -->
+                <Border Background="#F5F5F5" CornerRadius="8" Height="40" Margin="0,0,0,25">
+                    <DockPanel>
+                        <TextBlock Text="🔑" FontSize="18" Margin="10,0" VerticalAlignment="Center"/>
+                        <PasswordBox x:Name="txtClave"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Padding="8,0"
+                                     FontSize="14"
+                                     VerticalContentAlignment="Center"
+                                     Width="220"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- Botón ingresar -->
+                <Button Content="INGRESAR"
+                        Height="45"
+                        Width="220"
+                        Background="#00838F"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        HorizontalAlignment="Center"
+                        Click="BtnIngresar_Click"
+                        Margin="0,10,0,0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="10"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Background" Value="#00838F"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Style.Triggers>
+                                <!-- Hover -->
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#00ACC1"/>
+                                </Trigger>
+                                <!-- Click -->
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#006064"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
